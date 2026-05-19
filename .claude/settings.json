@@ -1,0 +1,20 @@
+{
+  "model": "claude-opus-4-7",
+  "permissions": {
+    "allow": [
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git describe:*)",
+      "Bash(git config:*)",
+      "Read(./vault/**)",
+      "Write(./vault/daily/**)",
+      "Write(./vault/retros/**)",
+      "Write(./vault/releases/**)"
+    ],
+    "deny": [
+      "Bash(rm:*)",
+      "Bash(git push:*)",
+      "Bash(git reset:*)"
+    ]
+  }
+}

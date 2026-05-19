@@ -1,0 +1,13 @@
+{
+  "_comment": "Empty starter dashboard. This repo is an Agentic OS — a place to organize YOUR skills, MCPs, slash commands, and workflows by theme. Three steps to fill it: (1) run `npm run scan` to inventory what's installed on your machine — Claude Code commands, global skills, MCP servers — and write a draft roster. (2) Edit this file: rename the example departments below to match your work, then re-key each scanned item's `department:` to match. Delete what you don't want. (3) Click /dashboard-rebuild (or `curl -X POST localhost:7778/api/rebuild-dashboard`) to render. See examples/ for full reference orgs (channel-os, dev-rituals).",
+
+  "departments": {
+    "category-1": { "title": "Rename me", "role": "what these cards have in common", "color": "#60a5fa" },
+    "category-2": { "title": "Rename me", "role": "what these cards have in common", "color": "#4ade80" },
+    "category-3": { "title": "Rename me", "role": "what these cards have in common", "color": "#a78bfa" }
+  },
+
+  "roster": [
+    { "name": "Getting started", "type": "knowledge", "department": "category-1", "sub": "Read this first", "meta": ["readme"], "body": "Your dashboard is empty because the cards belong to YOU. Run `npm run scan` to inventory the slash commands, skills, and MCPs already installed on your machine — it writes a draft dashboard.scanned.json with everything dumped into one 'unsorted' department. From there: rename the three departments above to match how you actually think about your work (e.g. research / writing / publishing, or prospecting / discovery / close), then re-key each item's `department` field. Click /dashboard-rebuild and the cards appear.", "file": "README.md" }
+  ]
+}

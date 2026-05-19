@@ -1,0 +1,20 @@
+.env
+.env.local
+.claude/local/
+.obsidian/workspace*
+.obsidian/cache
+.DS_Store
+node_modules/
+bridge.log.jsonl
+_bridge.log
+dashboard.scanned.json
+
+# Personal video-production artifacts (kept local, not for public repo)
+OUTLINE.md
+BROLL_SHOTLIST.md
+.yt-os-idea.json
+
+# Underscore-prefix convention: anything starting with _ is local-only video work
+/_*/
+/_*.log
+/thumbnails/

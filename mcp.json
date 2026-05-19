@@ -1,0 +1,41 @@
+  {
+  "mcpServers": {
+    "linear": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-linear"],
+      "env": {
+        "LINEAR_API_KEY": "${LINEAR_API_KEY}",
+        "LINEAR_TEAM_KEY": "${LINEAR_TEAM_KEY}"
+      },
+      "_comment": "LINEAR_TEAM_KEY is REQUIRED — without it Linear returns your entire workspace and burns context."
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      },
+      "_comment": "Use a read-only PAT. Write operations live in shell hooks, not MCP."
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "./vault"
+      ],
+      "_comment": "Sandboxed to the vault directory so other agents can read but not delete notes."
+    },
+    "obsidian-vault": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-obsidian"
+      ],
+      "env": {
+        "OBSIDIAN_VAULT_PATH": "${OBSIDIAN_VAULT_PATH:-./vault}"
+      },
+      "_comment": "Obsidian-aware MCP — understands [[wikilinks]], frontmatter tags, and dataview queries. Read + append only; cannot delete or rewrite existing notes. Powers /idea, /hook-promote, /positioning-sync, /docs-sync."
+    }
+  }
+}

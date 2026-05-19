@@ -1,0 +1,22 @@
+{
+  "_comment": "Dev-rituals preset — the daily/weekly/release cadence of a solo dev or small team. Three departments wrap four MCP-backed commands (/standup, /retro, /ship-notes, /docs-sync) plus the Linear + GitHub MCP servers they depend on. A solid starting point if your job has a git log + tickets shape.",
+
+  "departments": {
+    "operations": { "title": "Operations", "role": "recurring rhythms",   "color": "#60a5fa" },
+    "releases":   { "title": "Releases",   "role": "shipping work",       "color": "#4ade80" },
+    "meta":       { "title": "Meta",       "role": "scaffolding the OS",  "color": "#a78bfa" }
+  },
+
+  "roster": [
+    { "name": "/standup", "type": "command", "department": "operations", "sub": "git log + Linear → today's daily note", "meta": ["github", "linear"], "body": "Reads the last 24h of commits across every repo in the parent directory, joins them with your in-progress Linear issues, writes today's standup into the active daily note.", "file": ".claude/commands/standup.md" },
+    { "name": "/retro", "type": "command", "department": "operations", "sub": "Last 7 daily notes → weekly retro", "meta": ["github", "linear"], "body": "Reads the 7 daily notes for the given week, joins closed Linear tickets, summarizes wins / blockers / what-I-avoided.", "file": ".claude/commands/retro.md", "template": "Act autonomously. Do not ask for confirmation. Do not use AskUserQuestion.\n\nRun /retro for the week starting Monday: {week_of_YYYY-MM-DD}" },
+    { "name": "Linear MCP", "type": "mcp", "department": "operations", "sub": "Read-only, team-scoped via LINEAR_TEAM_KEY", "meta": ["read-only"], "body": "Linear MCP server. Scoped to a single team — without LINEAR_TEAM_KEY it returns your whole workspace and burns context.", "file": "mcp.json" },
+
+    { "name": "/ship-notes", "type": "command", "department": "releases", "sub": "Tag diff + Linear → release notes", "meta": ["github", "linear"], "body": "Diff between previous tag and the new tag, joined with Linear tickets closed in that window, formatted as user-facing release notes.", "file": ".claude/commands/ship-notes.md", "template": "Act autonomously. Do not ask for confirmation. Do not use AskUserQuestion.\n\nRun /ship-notes for tag: {tag_vX_Y_Z}" },
+    { "name": "GitHub MCP", "type": "mcp", "department": "releases", "sub": "Read-only PAT", "meta": ["read-only"], "body": "GitHub MCP. Use a read-only PAT — write operations live in shell hooks, not MCP.", "file": "mcp.json" },
+
+    { "name": "/docs-sync", "type": "command", "department": "meta", "sub": "Rewrite README + CLAUDE.md from current state", "meta": ["filesystem", "scaffolding"], "body": "Reads .claude/commands/, mcp.json, vault/positioning.md → rewrites the auto-generated sections of README.md and CLAUDE.md. Preserves blocks marked <!-- preserve -->.", "file": ".claude/commands/docs-sync.md", "template": "Act autonomously. Do not ask for confirmation. Do not use AskUserQuestion.\n\nRun /docs-sync.\n\nScope (default = all): {scope_or_all}\nDry-run (preview diff only, no writes): {true_or_false}" },
+    { "name": "/dashboard-rebuild", "type": "command", "department": "meta", "sub": "Rescan filesystem → regenerate dashboard data", "meta": ["scaffolding"], "body": "Reads every .claude/commands/*.md frontmatter + dashboard.json roster, rewrites the AUTO-GENERATED block in index.html. Routes to the bridge's /api/rebuild-dashboard endpoint — no Claude call.", "template": "__bridge:/api/rebuild-dashboard" },
+    { "name": "vault/positioning.md", "type": "knowledge", "department": "meta", "sub": "One paragraph: what this OS is for", "meta": ["local", "source-of-truth"], "body": "The single file that defines your project's positioning. Edited by hand, read by /docs-sync, propagated into command templates that reference {positioning}.", "file": "vault/positioning.md" }
+  ]
+}

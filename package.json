@@ -1,0 +1,17 @@
+{
+  "name": "agentic-os",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Obsidian + Claude Code command center with a live local bridge.",
+  "type": "module",
+  "scripts": {
+    "bridge": "tsx bridge.ts",
+    "dev": "tsx watch bridge.ts",
+    "preset": "tsx scripts/preset.ts",
+    "scan": "tsx scripts/scan.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0"
+  }
+}
